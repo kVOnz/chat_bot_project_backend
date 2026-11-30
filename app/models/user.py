@@ -3,9 +3,12 @@ from __future__ import annotations
 import uuid
 from datetime import datetime
 from app.models import Base
+from typing import TYPE_CHECKING
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy import String, DateTime, func, Uuid
 
+if TYPE_CHECKING:
+    from app.models.session import Session
 
 class User(Base):
     __tablename__ = "users"
