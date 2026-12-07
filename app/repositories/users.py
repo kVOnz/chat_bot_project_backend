@@ -5,7 +5,7 @@ from app.schemas.user import UserCreate, UserUpdate
 from app.core.security import hash_password, verify_password
 import uuid
 
-async def create_user(session: AsyncSession, user_create: UserCreate) -> User | None:
+async def create_user(session: AsyncSession, user_create: UserCreate) -> User:
     user = User(
         email=user_create.email,
         password_hash=hash_password(user_create.password)
@@ -25,7 +25,7 @@ async def get_user_by_id(session: AsyncSession, user_id: uuid.UUID) -> User | No
     result = await session.execute(query)
     return result.scalar_one_or_none()
 
-async def update_user(session: AsyncSession, user_db: User, user_update: UserUpdate) -> User | None:
+async def update_user(session: AsyncSession, user_db: User, user_update: UserUpdate) -> User:
     update_data = user_update.model_dump(exclude_unset=True)
     for field, value in update_data.items():
         if field == "password":
