@@ -46,5 +46,5 @@ async def get_chat_history(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Сессия не найдена")
     if get_session.user_id != current_user.id:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Доступ запрещен")
-    messages = await(get_messages_by_session(session, session_id))
+    messages = await get_messages_by_session(session, session_id)
     return messages
