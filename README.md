@@ -15,9 +15,9 @@
 
 ## Установка
 
+```bash
 1. Клонируйте репозиторий:
 
-```bash
 git clone https://github.com/kVOnz/chat_bot_project_backend.git
 
 2. Создайте виртуальное окружение и установите зависимости
