@@ -16,7 +16,8 @@
 ## Установка
 
 1. Клонируйте репозиторий:
- 
+
+```bash
 git clone https://github.com/kVOnz/chat_bot_project_backend.git
 
 2. Создайте виртуальное окружение и установите зависимости
@@ -28,7 +29,7 @@ pip install -r requirements.txt
 
 3. Создайте файл .env в корне проекта
 
-SECRET_KEY=your_secret_key_here
+SECRET_KEY=your_secret_key
 ALGORITHM=HS256
 ACCESS_TOKEN_EXPIRE_MINUTES=30
 DATABASE_URL=sqlite+aiosqlite:///./chatbot.db
