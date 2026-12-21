@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 import uuid
 
@@ -21,7 +21,7 @@ async def create_chat_session(current_user: User = Depends(get_current_user), se
 @router.post("/message", response_model=MessageOut)
 async def send_message(
     message_data: MessageCreate,
-    session_id: uuid.UUID,
+    session_id: uuid.UUID = Query(...),
     current_user: User = Depends(get_current_user),
     session: AsyncSession = Depends(get_db)
 ):
